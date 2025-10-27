@@ -11,7 +11,7 @@ exports.postJob = async (req) => {
         const [jobs] = await db.query(query, jobValue);
         return [jobs];
     } catch (error) {
-        console.error('Error posting job:', error);
+        //console.log('Error posting job:', error);
         throw error;
     }
 }
@@ -22,7 +22,7 @@ exports.getJobDetails = async()=>{
         //const [skills] = await db.query('select * from skills');
         return [jobs]
     } catch(error){
-        console.log('error while fetching jobs and skills', error);
+        //console.log('error while fetching jobs and skills', error);
         throw error;
     }
 }

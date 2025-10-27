@@ -10,7 +10,7 @@ exports.postJob = async (req, res) => {
             return res.status(400).json({ message: "Failed to post job" });
         }
     } catch (error) {
-        console.error('Error in postJob:', error);
+        //console.log('Error in postJob:', error);
         if (error.message.includes('Missing required fields')) {
             return res.status(400).json({ message: error.message });
         }
@@ -28,7 +28,7 @@ exports.getJobDetails = async(req, res)=>{
             return res.status(404).json({message:'jobs not found'});
         }
     } catch(error) {
-        console.log('error fetching jobs', error);
+        //console.log('error fetching jobs', error);
         return res.status(500).json('Internal server error')
     }
 }

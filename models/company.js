@@ -9,7 +9,7 @@ exports.createCompany = async (req, res) => {
         const [result] = await db.execute('INSERT INTO companies (name) VALUES (?)', [ name ]);
         return result;
     } catch (error) {
-        console.error('Error creating company:', error);
+        //console.log('Error creating company:', error);
         throw error;
     }
 }
@@ -22,7 +22,7 @@ exports.getCompanies = async () => {
         }
         //return companies;
     } catch (error) {
-        console.log('error while fecthing companies', error)
+        //console.log('error while fecthing companies', error)
         throw error
     }
 }

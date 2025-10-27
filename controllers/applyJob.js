@@ -26,7 +26,7 @@ exports.updateStatus = async(req, res)=>{
             return res.status(400).json({message:'status can not be update'});
         }
     }catch(error){
-        console.log('error in updating status', error);
+        //console.log('error in updating status', error);
         if(error.message.includes('id and status must to update status')){
             return res.status(400).json({message: error.message});
         }
@@ -43,7 +43,7 @@ exports.updateAplliedJobs = async(req, res)=>{
             return res.status(400).json({message:'Failed to update'});
         }
     }catch(error){
-        console.log('error in updating',error);
+        //console.log('error in updating',error);
         if(error.message.includes('Missing required fields')){
             return res.status(400).json({message: error.message});
         }
@@ -61,7 +61,7 @@ exports.getUserJobs = async(req, res)=>{
             return res.status(404).json({message: 'user applications not found'});
         }
     } catch(error){
-        console.log('error in fetching', error);
+        //console.log('error in fetching', error);
         return res.status(500).json('Internal server');
     }
 }

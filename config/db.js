@@ -13,4 +13,12 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
+pool.getConnection((err, connection)=>{
+    if(err){
+        console.log("Error establishing MySql connection:", err);
+    }
+    console.log("MySql connection established");
+    connection.release();
+});
+
 module.exports = pool.promise();

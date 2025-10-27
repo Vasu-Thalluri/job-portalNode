@@ -8,7 +8,7 @@ exports.createAdmin = async (req) => {
     try {
         const query = 'select email from users where email = ?';
         const [existed] = await db.query(query, [email]);
-        console.log(typeof(existed));
+        //console.log(typeof(existed));
         if (existed.length) {
             throw new Error("You already have an account with this email.try with new email");
         }
@@ -17,7 +17,7 @@ exports.createAdmin = async (req) => {
         const [result] = await db.query(newQuery, values);
         return result;
     } catch (error) {
-        console.log("Error while creating user", error);
+        //console.log("Error while creating user", error);
         throw error;
     }
 }

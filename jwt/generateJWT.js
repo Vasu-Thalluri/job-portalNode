@@ -10,10 +10,10 @@ const generateToken = (user) => {
             { expiresIn: '1h' }, 
             (err, token) => { //Error-first callback
                 if (err) {
-                    console.error('Error generating JWT:', err);
+                    //console.log('Error generating JWT:', err);
                     reject(new Error('Error while generating token'));
                 } else {
-                    console.log('JWT generated successfully');
+                    //console.log('JWT generated successfully');
                     resolve(token);
                 }
             }

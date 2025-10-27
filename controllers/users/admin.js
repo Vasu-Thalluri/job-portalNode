@@ -9,7 +9,7 @@ exports.createAdmin = async (req, res) => {
             return res.status(400).json({ message: "User can not be create" });
         }   
     } catch (error) {
-        console.log("Error creating in user", error);
+        //console.log("Error creating in user", error);
         if (error.message.includes('All fields are required')) {
             return res.status(400).json({ message: error.message });
         } else if (error.message.includes('You already have an account with this email.try with new email')) {

@@ -9,7 +9,7 @@ exports.createCompany = async (req, res) => {
             return res.status(400).json({ message: "Failed to create company" });
         }
     } catch (error) {
-        console.error('Error in createCompany:', error);
+        //console.log('Error in createCompany:', error);
         if (error.message.includes('Missing required fields')) {
             return res.status(400).json({ message: error.message });
         }
@@ -26,7 +26,7 @@ exports.getCompanies = async(req, res) => {
             return res.status(404).json({ message:'companies not found' })
         }
     } catch(error) {
-        console.log('error fetching companies',error);
+        //console.log('error fetching companies',error);
         return res.status(500).json('Internal server error')
     }
 }

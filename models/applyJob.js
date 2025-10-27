@@ -1,7 +1,7 @@
 const db = require('../config/db');
 
 exports.applyJob = async (req) => {
-    console.log(req.body)
+    //console.log(req.body)
     const { userId, jobId, coverLetter, skills} = req.body;
     if (!userId || !jobId || !Array.isArray(skills)) {
         throw new Error('Missing required fields');
@@ -18,7 +18,7 @@ exports.applyJob = async (req) => {
         //console.log(skillResult)
         return [appResult];
     } catch (error) {
-        console.error('Error applying for job:', error);
+        //console.log('Error applying for job:', error);
         throw error;
     }
 }
@@ -26,7 +26,7 @@ exports.applyJob = async (req) => {
 exports.updateStatus = async(req, res)=>{
     const {id} = req.params;
     const {status} = req.body;
-    console.log(`${id} and ${status}`);
+    //console.log(`${id} and ${status}`);
     if(!id || !status) {
         throw new Error("id and status must to update status");
     }
@@ -34,7 +34,7 @@ exports.updateStatus = async(req, res)=>{
         const jobStatus = await db.query('update applications set status = ? where id = ?',[status, id]);
         return jobStatus;
     }catch(error){
-        console.log('error while updating status', error);
+        //console.log('error while updating status', error);
         throw error;
     }
 }
@@ -51,7 +51,7 @@ exports.updateAplliedJobs = async(req, res)=>{
         const [application] = await db.query(query, values);
         return application;
     }catch(error) {
-        console.log('error while upadting application', error);
+        //console.log('error while upadting application', error);
         throw error;
     }
 }
@@ -64,7 +64,7 @@ exports.getUserJobs = async()=>{
         const [applications] = await db.query(query);
         return applications;
     } catch(error) {
-        console.log(error);
+        //console.log(error);
         throw error
     }
 }

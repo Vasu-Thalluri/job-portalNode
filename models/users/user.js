@@ -2,11 +2,12 @@ const db = require('../../config/db');
 const jwt = require('../../jwt/generateJWT');
 
 exports.createUser = async (req) => {
-    console.log(req.body);
+    //console.log(req.body);
     const { username, email, password, role } = req.body;
     if( !username || !email || !password ) {
         throw new Error("Missing required fields");
     }
+    const userRole = role === 'admin' ? 'admin' : 'user';
     try {
         const query = 'select * from users where email = ?';
         const [existUser] = await db.query(query, [email]);
@@ -14,11 +15,11 @@ exports.createUser = async (req) => {
             throw new Error("User already existed with provided email");            
         }
         const newUser = 'insert into users( name, email, password, role) values( ?, ?, ?, ? )';
-        const values = [username, email, password, role];
+        const values = [username, email, password, userRole];
         const [result] = await db.query(newUser, values);
         return result;
     } catch (error) {
-        console.log("Error while creating user", error);
+        //console.log("Error while creating user", error);
         throw error;
     }
 }
@@ -47,7 +48,7 @@ exports.userLogin = async (req) => {
             })
         }
     } catch (error) {
-        console.log("Error while user trying to login", error);
+        //console.log("Error while user trying to login", error);
         throw error;
     }
 }
