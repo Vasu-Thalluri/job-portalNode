@@ -1,41 +1,48 @@
-const jwt = require('jsonwebtoken');
-require('dotenv').config;
+const jwt = require("jsonwebtoken");
+require("dotenv").config;
 //import promisfy from 'util';
 
 const verifyToken = (roles = []) => {
   return async (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ message: 'No token provided' });
+    //console.log(authHeader)
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "No token provided" });
     }
-    const token = authHeader.split(' ')[1];
-    //const verifyJwt = promisify(jwt.verify); //for promisifying jwt.verify using util.promisify
-
+    const token = authHeader.split(" ")[1];
+    //const verifyJwt = promisify(jwt.verify); //for promisifying jwt.verify using util.promisify(alternative for verifying and dcoding token)
+    if (!token) {
+      return res
+        .status(401)
+        .json({ message: "Access denied. No token provided." });
+    }
     try {
-        const decoded = await new Promise((resolve, reject) => {
-            jwt.verify(token, process.env.JWT_SECRET, (err, decodedData) => {
-            if (err) {
-                return reject(err);
-            }
-            resolve(decodedData);
-            });
+      const decoded = await new Promise((resolve, reject) => {
+        jwt.verify(token, process.env.JWT_SECRET, (err, decodedData) => {
+          if (err) {
+            //console.log(new Date(err.expiredAt * 1000));
+            return reject(err);
+          }
+          resolve(decodedData);
         });
+      });
 
-        // Role check
-        if (roles.length && !roles.includes(decoded.role)) {
-            return res.status(403).json({ message: 'Access denied' });
-        }
+      // Role check
+      if (roles.length && !roles.includes(decoded.role)) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      //console.log(new Date(decoded.exp * 1000).toLocaleString());
+      req.user = decoded;
+      next();
+    } catch (err) {
+      return res
+        .status(403)
+        .json({ message: "Invalid token or expired", error: err.message });
+    }
+  };
 
-        req.user = decoded;
-        next();
-
-        } catch (err) {
-            return res.status(403).json({ message: 'Invalid token', error: err.message });
-        }
-    };
-
-    /*
-    // Alternative using synchronous verification
+  /*
+    // Alternative for verifying and decoding the token using synchronous verification
     try {
       const decoded = jwt.verify(token, process.env.JWT_SECRET); // sync call
 
@@ -49,8 +56,8 @@ const verifyToken = (roles = []) => {
       res.status(403).json({ message: 'Invalid token', error: err.message });
     }
     */
-    /*
-    // Alternative using error-first callback style
+  /*
+    // Alternative for verifying and decoding the token using error-first callback style
     jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
       if (err) return res.status(403).json({ message: 'Invalid token' });
 
@@ -63,8 +70,8 @@ const verifyToken = (roles = []) => {
     });
     */
 
-    /*
-    // Alternative using Promise
+  /*
+    // Alternative for verifying and decoding the token using Promise
     new Promise((resolve, reject) => {
       jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
         if (err) return reject({ status: 403, message: 'Invalid token' });
@@ -83,8 +90,8 @@ const verifyToken = (roles = []) => {
       });
     */
 
-   /*
-   // alternative of using util.promisify to convert jwt.verify to a promise-based function
+  /*
+   // alternative for verifying and decoding the token using util.promisify to convert jwt.verify to a promise-based function
    verifyJwt(token, process.env.JWT_SECRET)
       .then((decoded) => {
         if (roles.length && !roles.includes(decoded.role)) {
